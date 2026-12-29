@@ -1,5 +1,4 @@
-:root{color-scheme:light dark;--bg:#fff6f2;--card:#fff;--ink:#2a0a10;--red:#e70013;--dark:#8f000c;--gold:#ffc43d;--green:#0f8a4f}
-@media(prefers-color-scheme:dark){:root{--bg:#1c070b;--card:#321016;--ink:#fff1ee}}
+:root{color-scheme:light;--bg:#fff6f2;--card:#fff;--ink:#2a0a10;--red:#e70013;--dark:#8f000c;--gold:#ffc43d;--green:#0f8a4f}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:17px/1.55 Cairo,system-ui,sans-serif;background:var(--bg) radial-gradient(#e7001318 2px,transparent 3px) 0 0/26px 26px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 20px;color:#fff;background:linear-gradient(120deg,var(--dark),var(--red),#ff4b3e,var(--dark));background-size:300% 100%;animation:vague 8s ease infinite alternate;border-bottom:6px solid var(--gold)}
@@ -35,3 +34,12 @@ li.dispo{border-color:var(--green)}li.fini{border-color:var(--red)}li strong{dis
 @keyframes pouls{50%{box-shadow:0 0 0 12px #e7001326}}
 @keyframes entre{from{opacity:0;transform:translateY(18px) scale(.95)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:600px){
+  header{padding:8px 12px;gap:6px 10px}.drapeau{width:52px}h1{font-size:1.6rem}header p{font-size:.8rem}
+  #langues button{padding:2px 12px;font-size:.85rem}
+  main{padding:10px;gap:10px}#produits{gap:6px}
+  #produits button{min-height:72px;font-size:.78rem;border-radius:16px}#produits i{font-size:1.7rem}
+  #go{padding:11px;font-size:1.15rem}
+}
+#produits i svg{vertical-align:middle;width:1em;height:1.2em}
