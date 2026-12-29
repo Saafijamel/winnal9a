@@ -13,7 +13,7 @@ cache, commerces = {}, {}
 def appel(url, donnees=None):
     req = Request(url, data=urlencode(donnees).encode() if donnees else None,
                   headers={"User-Agent": "WinNal9a/0.2 (projet etudiant)"})
-    with urlopen(req, timeout=25) as r:
+    with urlopen(req, timeout=8) as r:
         return json.load(r)
 
 
@@ -21,6 +21,21 @@ def distance(a, b, c, d):
     a, b, c, d = map(math.radians, (a, b, c, d))
     h = math.sin((c - a) / 2) ** 2 + math.cos(a) * math.cos(c) * math.sin((d - b) / 2) ** 2
     return 12742000 * math.asin(math.sqrt(h))
+
+
+SERVEURS = ["https://overpass-api.de/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter"]
+
+
+def chercher(requete):
+    """Essaie chaque serveur ; None si aucun ne répond."""
+    for url in SERVEURS:
+        try:
+            return appel(url, {"data": requete})["elements"]
+        except (OSError, KeyError, ValueError) as e:
+            print("Overpass en échec :", url, e, flush=True)
+    return None
 
 
 def autour(lat, lon):
@@ -31,7 +46,8 @@ def autour(lat, lon):
     q = (f'[out:json][timeout:20];nwr["shop"~"^(convenience|supermarket|grocery|general)$"]'
          f"(around:{RAYON},{lat},{lon});out center 80;")
     liste = []
-    for e in appel("https://overpass-api.de/api/interpreter", {"data": q})["elements"]:
+    elements = chercher(q)
+    for e in elements or []:
         p = e.get("center", e)
         tags = e.get("tags", {})
         c = {"id": f'{e["type"]}{e["id"]}', "nom": tags.get("name") or "Épicerie sans nom",
@@ -44,5 +60,7 @@ def autour(lat, lon):
         quartier = next((a[k] for k in ("neighbourhood", "suburb", "town", "city") if k in a), "Votre zone")
     except (OSError, KeyError, ValueError):
         quartier = "Votre zone"
+    if elements is None:  # rien à garder en cache : on réessaiera
+        return "الخريطة موش متاحة توا / carte indisponible", liste
     cache[cle] = (time.time(), quartier, liste)
     return quartier, liste
