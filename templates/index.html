@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Win nal9a ? | وين نلقى؟</title><link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" href="/static/icon-192.png"><meta name="theme-color" content="#d0021b">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header>
+  <svg class="drapeau" viewBox="0 0 30 20" role="img" aria-label="Drapeau de la Tunisie"><rect width="30" height="20" fill="#e70013"/><circle cx="15" cy="10" r="5" fill="#fff"/><circle cx="15" cy="10" r="3.75" fill="#e70013"/><circle cx="16" cy="10" r="3" fill="#fff"/><path fill="#e70013" d="M13.75 10l4.05-1.32-2.5 3.45V7.87l2.5 3.45z"/></svg>
+  <div class="marque"><h1 data-t="titre"></h1><p data-t="slogan"></p></div>
+  <nav id="langues"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></nav>
+</header>
+<main>
+<section id="panneau">
+  <p id="compteur"></p>
+  <div id="produits">{% for p in produits %}<button data-p="{{ p }}"><i>{% if p == 'Huile subventionnée' %}<svg viewBox="0 0 40 48" width="34" height="41" aria-hidden="true"><rect x="16" y="1" width="8" height="6" rx="2" fill="#c8102e"/><path d="M17 7h6v6c6 3 8 6 8 11v19q0 4-4 4H13q-4 0-4-4V24c0-5 2-8 8-11z" fill="#ffc21c" stroke="#a86b00" stroke-width="1.5"/><rect x="10" y="25" width="20" height="14" rx="2" fill="#fff"/><path d="M20 27c3 4 5 5.500 5 7.500a5 5 0 0 1-10 0c0-2 2-3.500 5-7.500z" fill="#6b8e23"/><path d="M13 19v4M13 41v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>{% else %}{{ {'Sucre':'🧊','Café':'☕','Huile subventionnée':'🫗','Lait':'🥛','Eau en bouteille':'💧','Farine':'🌾','Riz':'🍚'}.get(p,'🛒') }}{% endif %}</i><span></span></button>{% endfor %}</div>
+  <button id="go" data-t="chercher"></button>
+  <p id="info" role="status"></p>
+  <ul id="liste"></ul>
+  <button id="ajouter" data-t="ajouter" hidden></button>
+  <div class="actions"><button id="partager" data-t="partager"></button><button id="installer" data-t="installer" hidden></button></div>
+  <details><summary data-t="comment"></summary><p data-t="etapes"></p></details>
+  <footer data-t="note"></footer>
+</section>
+<div id="carte"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="/static/app.js"></script></body></html>
